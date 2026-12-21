@@ -1,0 +1,13 @@
+{
+  "animationmenu.text.edit": "编辑文字",
+  "animationmenu.text.common": "所有语言通用",
+  "animationmenu.text.pick": "滚轮或箭头翻页",
+  "animationmenu.text.value": "替换文字",
+  "animationmenu.text.reset": "清除本项，恢复继承",
+  "animationmenu.text.fallback": "留空沿用通用或原版文字",
+  "animationmenu.text.logo": "当前 Logo 会遮盖标题",
+  "animationmenu.text.resource": "可输入 @翻译键",
+  "animationmenu.text.apply": "应用",
+  "animationmenu.text.cancel": "取消",
+  "animationmenu.text.save": "应用后请保存布局"
+}

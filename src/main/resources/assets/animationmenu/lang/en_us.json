@@ -1,0 +1,13 @@
+{
+  "animationmenu.text.edit": "Edit text",
+  "animationmenu.text.common": "All languages",
+  "animationmenu.text.pick": "Scroll or use arrows",
+  "animationmenu.text.value": "Replacement",
+  "animationmenu.text.reset": "Clear override",
+  "animationmenu.text.fallback": "Blank uses fallback",
+  "animationmenu.text.logo": "Logo hides title",
+  "animationmenu.text.resource": "Or use @language.key",
+  "animationmenu.text.apply": "Apply",
+  "animationmenu.text.cancel": "Cancel",
+  "animationmenu.text.save": "Then save layout"
+}

@@ -1,0 +1,21 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+version = '1.0.0'
+group = 'cn.dawnstring.animationmenu'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+neoForge {
+    version = project.neo_version
+    runs { client { client() } }
+    mods { animationmenu { sourceSet(sourceSets.main) } }
+}
+
+tasks.register('sceneCheck', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'cn.dawnstring.animationmenu.SceneCheck'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+check.dependsOn sceneCheck

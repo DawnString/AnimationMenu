@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="animationmenu"
+version="1.0.0"
+logoFile="icon.png"
+displayName="AnimationMenu"
+description="Animated structure backgrounds for the title screen."
+[[dependencies.animationmenu]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="CLIENT"
+[[dependencies.animationmenu]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.252,21.2)"
+side="CLIENT"

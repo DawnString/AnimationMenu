@@ -1,0 +1,23 @@
+{
+  "quality": "balanced",
+  "sunDirection": [
+    0.65,
+    0.8,
+    0.38
+  ],
+  "sunColor": "#FFD6A1",
+  "sunIntensity": 0.91,
+  "ambientColor": "#BBCFF9",
+  "ambientIntensity": 0.53,
+  "shadowStrength": 0.8,
+  "aoStrength": 0.48,
+  "blockLightColor": "#FF993F",
+  "blockLightIntensity": 1.15,
+  "fogColor": "#E0B89C",
+  "fogDensity": 0.018,
+  "windStrength": 0.046,
+  "windSpeed": 1,
+  "bloomIntensity": 0.42,
+  "bloomThreshold": 0.69,
+  "bloomRadius": 1.6
+}

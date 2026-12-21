@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "snap": true,
+  "title": "ANIMATION MENU",
+  "accent": "#F2C780",
+  "logo": "",
+  "font": "",
+  "icons": {},
+  "positions": {
+    "menu.singleplayer": {
+      "x": 0.05152224824355972,
+      "y": 0.357429718875502,
+      "scale": 1.0
+    },
+    "title": {
+      "x": 0.05152224824355972,
+      "y": 0.08433734939759036,
+      "scale": 1.2000000000000002
+    }
+  },
+  "shade": 0.9,
+  "labels": {}
+}
