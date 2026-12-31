@@ -212,6 +212,7 @@ final class MenuEditor
             case GLFW_KEY_ESCAPE, GLFW_KEY_F8 -> cancel();
             case GLFW_KEY_ENTER, GLFW_KEY_KP_ENTER -> save();
             case GLFW_KEY_F4 -> openText();
+            case GLFW_KEY_F6 -> openLoading();
             case GLFW_KEY_TAB -> onLeft = !onLeft;
             case GLFW_KEY_LEFT -> move(selected.left - 1, selected.top, selected.scale);
             case GLFW_KEY_RIGHT -> move(selected.left + 1, selected.top, selected.scale);
@@ -347,6 +348,7 @@ final class MenuEditor
                 }
                 case 6 -> t.snap = !t.snap;
                 case 7 -> openText();
+                case 8 -> openLoading();
                 default ->
                 {
                 }
@@ -364,6 +366,12 @@ final class MenuEditor
                 return;
             }
         }
+    }
+
+    private void openLoading()
+    {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        mc.setScreen(new cn.dawnstring.animationmenu.loading.LoadingEditor(mc.screen));
     }
 
     void render(GuiGraphics g, Font font)
@@ -392,16 +400,15 @@ final class MenuEditor
             "字体  " + (layout.theme.font.isEmpty() ? "默认" : layout.theme.font),
             "−   遮罩 " + Math.round(layout.theme.shade * 100) + "%    +", "重置当前位置", "重置全部位置",
             "保存            取消", layout.theme.snap ? "自动对齐  开 · Shift 暂停" : "自动对齐  关",
-            TextPanel.tr("edit") + "   F4"};
+            TextPanel.tr("edit") + "   F4", "加载与开场   F6"};
         for (int i = 0; i < rows.length; i++)
         {
             int y = 43 + i * 17;
             g.fill(x + 3, y, x + 129, y + 15, 0xff28313b);
             g.drawString(
-                font, font.plainSubstrByWidth(rows[i], 118), x + 8, y + 3, i == 5 || i == 7 ? gold : -1, false);
+                font, font.plainSubstrByWidth(rows[i], 118), x + 8, y + 3, i == 5 || i >= 7 ? gold : -1, false);
         }
-        g.drawString(font, "拖动定位 · 滚轮缩放", x + 6, 184, -1, false);
-        g.drawString(font, "Tab 换边 · 空格切换", x + 6, 197, -1, false);
+        g.drawString(font, "拖动 · 滚轮缩放 · Tab 换边", x + 6, 197, -1, false);
         g.drawString(font,
             failed              ? "保存失败，请查看日志"
             : layout.art.failed ? "素材读取失败"

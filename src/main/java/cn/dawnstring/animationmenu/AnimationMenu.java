@@ -4,7 +4,8 @@ import cn.dawnstring.animationmenu.render.MenuShaders;
 import cn.dawnstring.animationmenu.scene.Selection;
 import cn.dawnstring.animationmenu.studio.Camera;
 import cn.dawnstring.animationmenu.studio.Motion;
-import cn.dawnstring.animationmenu.ui.Menu;
+import cn.dawnstring.animationmenu.loading.IntroScreen;
+import cn.dawnstring.animationmenu.loading.LoadingScreens;
 import java.util.Map;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.neoforged.api.distmarker.Dist;
@@ -20,13 +21,16 @@ public final class AnimationMenu
         bus.addListener(MenuShaders::register);
         Selection.register();
         NeoForge.EVENT_BUS.addListener(AnimationMenu::opening);
+        NeoForge.EVENT_BUS.addListener(LoadingScreens::background);
+        NeoForge.EVENT_BUS.addListener(LoadingScreens::closing);
+        NeoForge.EVENT_BUS.addListener(IntroScreen::fadeMenu);
     }
 
     private static void opening(ScreenEvent.Opening event)
     {
         if (event.getNewScreen() != null && event.getNewScreen().getClass() == TitleScreen.class)
         {
-            event.setNewScreen(new Menu());
+            event.setNewScreen(IntroScreen.title());
         }
     }
 

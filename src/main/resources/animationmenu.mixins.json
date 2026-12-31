@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.dawnstring.animationmenu.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["StartupMixin", "TerrainMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -3,10 +3,12 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="animationmenu"
-version="1.0.0"
+version="${modVersion}"
 logoFile="icon.png"
 displayName="AnimationMenu"
 description="Animated structure backgrounds for the title screen."
+[[mixins]]
+config="animationmenu.mixins.json"
 [[dependencies.animationmenu]]
 modId="minecraft"
 type="required"
