@@ -47,6 +47,11 @@ public final class LoadingConfig
 
     static LoadingConfig read(Path path)
     {
+        return read(path, e -> LogUtils.getLogger().warn("Cannot load {}", path, e));
+    }
+
+    static LoadingConfig read(Path path, java.util.function.Consumer<Exception> onError)
+    {
         var defaults = new LoadingConfig();
         try
         {
@@ -61,7 +66,7 @@ public final class LoadingConfig
         }
         catch (IOException | RuntimeException e)
         {
-            LogUtils.getLogger().warn("Cannot load {}", path, e);
+            onError.accept(e);
         }
         return defaults;
     }

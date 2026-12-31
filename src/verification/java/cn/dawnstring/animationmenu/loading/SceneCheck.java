@@ -38,7 +38,11 @@ public final class SceneCheck
         if (saved.particles || !saved.world.isEmpty() || !"lake.png".equals(saved.startup))
             throw new AssertionError("Saved settings did not round trip");
         Files.writeString(file, "invalid {");
-        if (LoadingConfig.read(file).video || !Files.readString(file).equals("invalid {"))
+        var errors = new java.util.ArrayList<Exception>();
+        var fallback = LoadingConfig.read(file, errors::add);
+        if (errors.size() != 1 || !(errors.getFirst() instanceof com.google.gson.JsonSyntaxException))
+            throw new AssertionError("Expected one JSON syntax error, got " + errors);
+        if (fallback.video || !Files.readString(file).equals("invalid {"))
             throw new AssertionError("Invalid settings must be preserved");
         Files.delete(image);
         Files.delete(file);
